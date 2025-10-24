@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação: Diagrama de Pareto</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fonte Inter para um visual mais limpo */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Estilos básicos dos slides */
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem; /* 40px */
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            visibility: hidden;
+        }
+        /* Slide ativo */
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Ajustes de tipografia */
+        .slide h1 {
+            font-size: 3rem; /* 48px */
+            font-weight: 900;
+            color: #1e3a8a; /* Azul escuro */
+            margin-bottom: 1rem;
+        }
+        .slide h2 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            color: #1e40af; /* Azul médio */
+            margin-bottom: 1.5rem;
+        }
+        .slide p {
+            font-size: 1.25rem; /* 20px */
+            color: #374151; /* Cinza escuro */
+            max-width: 800px;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .slide ul {
+            font-size: 1.25rem; /* 20px */
+            color: #374151;
+            list-style-type: disc;
+            padding-left: 2rem;
+            max-width: 800px;
+        }
+        .slide li {
+            margin-bottom: 0.75rem;
+        }
+        .slide .note {
+            font-size: 1rem;
+            color: #6b7280;
+            position: absolute;
+            bottom: 6rem;
+            left: 2.5rem;
+            font-weight: 700;
+        }
+        .slide .slide-number {
+            font-size: 1rem;
+            color: #6b7280;
+            position: absolute;
+            bottom: 2.5rem;
+            left: 2.5rem;
+        }
+        /* Tabela */
+        table {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 1.5rem;
+            border-collapse: collapse;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f3f4f6; /* Cinza claro */
+            font-weight: 700;
+            color: #1f2937;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        tbody tr:hover {
+            background-color: #f0f9ff;
+        }
+        .highlight {
+            background-color: #bfdbfe; /* Azul bem claro */
+            font-weight: 700;
+        }
+
+        /* --- ESTILOS REMOVIDOS --- */
+        /* Estilos .gemini-button, .gemini-button-lg, .modal-backdrop, .modal-content, .loader-backdrop, .loader e @keyframes spin removidos */
+        
+    </style>
+</head>
+<body class="bg-gray-100 m-0 p-0 overflow-hidden relative w-screen h-screen">
+
+    <!-- --- ELEMENTOS REMOVIDOS: LOADER E MODAL --- -->
+    <!-- O div#loader e o div#geminiModal foram removidos -->
+
+    <!-- Container da Apresentação -->
+    <div id="presentation-container" class="w-full h-full">
+
+        <!-- Slide 1: Capa (Mark) -->
+        <div class="slide active text-center bg-blue-50">
+            <h1 class="text-6xl text-blue-900">O Diagrama de Pareto</h1>
+            <p class="text-3xl font-light text-blue-700 mt-4 mb-8">Priorizando o Essencial na Gestão de Projetos</p>
+            <p class="text-2xl text-gray-700">Uma análise prática usando a Curva ABC</p>
+            <div class="mt-24">
+                <p class="text-xl text-gray-600 font-semibold">Integrantes:</p>
+                <p class="text-xl text-gray-600">Mark, Artur e Lucas</p>
+                <p class="text-lg text-gray-500 mt-4">Disciplina de Gestão de Projetos</p>
+            </div>
+            <!-- <div class="note">Responsável: Mark</div> -->
+            <div class="slide-number">1 / 10</div>
+        </div>
+
+        <!-- Slide 2: O Problema (Mark) -->
+        <div class="slide bg-white">
+            <h2 class="text-left w-full max-w-4xl">O Problema: Sobrecarga</h2>
+            <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <ul>
+                        <li>Projetos modernos são complexos.</li>
+                        <li>Múltiplas tarefas, riscos, problemas e stakeholders.</li>
+                        <li>Tentar fazer tudo ao mesmo tempo = Não fazer nada direito.</li>
+                        <li class="mt-6 text-blue-800 font-bold text-2xl">A questão-chave: "Onde devemos focar nossa energia?"</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://img.freepik.com/fotos-premium/jovem-gerente-sobrecarregado-no-local-de-trabalho-com-pilhas-de-documentos_488220-42732.jpg" alt="[Imagem de um gerente de projeto sobrecarregado]" class="rounded-lg shadow-md">
+                </div>
+            </div>
+            <!-- <div class="note">Responsável: Mark</div> -->
+            <div class="slide-number">2 / 10</div>
+        </div>
+
+        <!-- Slide 3: O Princípio de Pareto (Mark) -->
+        <div class="slide bg-gray-50">
+            <h2 class="text-left w-full max-w-4xl">A Solução: O Princípio de Pareto (80/20)</h2>
+            <div class="w-full max-w-4xl">
+                <p><strong class="text-blue-700">Quem?</strong> Vilfredo Pareto, um economista italiano do século XIX.</p>
+                <p><strong class="text-blue-700">O que ele descobriu?</strong> Que 80% da riqueza na Itália estava nas mãos de 20% da população.</p>
+                <p><strong class="text-blue-700">A Regra 80/20:</strong> Este padrão se repetia em muitos outros cenários. A ideia central é:</p>
+                <div class="my-6 p-6 bg-white rounded-lg shadow border-l-4 border-blue-500">
+                    <p class="text-2xl font-bold text-center text-blue-900">"Aproximadamente 80% dos efeitos vêm de 20% das causas."</p>
+                </div>
+                <ul>
+                    <li>É um padrão, não uma lei exata (pode ser 70/30, 90/10).</li>
+                    <li>O ponto principal: A distribuição de causas e efeitos é desigual.</li>
+                    <li>Separa os <strong class="text-red-600">"poucos vitais"</strong> dos <strong class="text-gray-600">"muitos triviais"</strong>.</li>
+                </ul>
+            </div>
+            <!-- <div class="note">Responsável: Mark</div> -->
+            <div class="slide-number">3 / 10</div>
+        </div>
+
+        <!-- Slide 4: O Diagrama de Pareto (Mark) -->
+        <div class="slide bg-white">
+            <h2 class="text-left w-full max-w-4xl">A Ferramenta: O Diagrama de Pareto</h2>
+            <div class="w-full max-w-4xl">
+                <p>É uma ferramenta gráfica que torna o Princípio 80/20 visual e acionável. Ele combina um gráfico de barras e um gráfico de linha.</p>
+                <img src="https://midias.siteware.com.br/wp-content/uploads/2023/08/24155154/image.png" class="rounded-lg shadow-md my-6">
+                <ul>
+                    <li><strong class="text-blue-700">Barras:</strong> Representam as causas/problemas, ordenadas da maior para a menor.</li>
+                    <li><strong class="text-red-600">Linha:</strong> Representa o percentual acumulado do impacto total.</li>
+                    <li><strong class="text-green-700">O Ponto de Virada:</strong> Onde a linha cruza os 80%. Isso nos mostra os "poucos vitais" que devemos atacar primeiro.</li>
+                </ul>
+            </div>
+            <!-- <div class="note">Responsável: Mark</div> -->
+            <div class="slide-number">4 / 10</div>
+        </div>
+
+        <!-- Slide 5: O Exemplo Prático (Artur) -->
+        <div class="slide bg-blue-50">
+            <h2 class="text-left w-full max-w-4xl">O Exemplo Prático: Curva ABC</h2>
+            <div class="w-full max-w-4xl">
+                <p>A aplicação mais famosa do Princípio de Pareto é a <strong class="text-blue-800">Curva ABC</strong>, usada na gestão de estoques, clientes ou produtos.</p>
+                <p class="mt-6 text-2xl font-bold text-gray-800">A pergunta:</p>
+                <p class="text-xl">"Uma empresa tem 1.000 produtos diferentes. Ela deve gerenciar todos da mesma forma, com o mesmo rigor?"</p>
+                <p class="text-2xl font-bold text-red-700 mt-4">Resposta: Não. Seria um desperdício de recursos.</p>
+                
+                <p class="mt-6"><strong class="text-blue-700">O que é a Curva ABC?</strong></p>
+                <ul>
+                    <li>É um método de classificação que separa os produtos em três categorias (A, B e C) com base em sua importância (ex: valor de faturamento ou demanda).</li>
+                </ul>
+            </div>
+            <!-- <div class="note">Responsável: Artur</div> -->
+            <div class="slide-number">5 / 10</div>
+        </div>
+
+        <!-- Slide 6: Construindo a Curva (Artur) -->
+        <div class="slide bg-white">
+            <h2 class="text-left w-full max-w-4xl">Estudo de Caso: E-commerce</h2>
+            <div class="w-full max-w-4xl">
+                <p>Somos gerentes de um e-commerce. Seguimos 4 passos:</p>
+                <ol class="list-decimal pl-6 text-xl text-gray-700 mb-6">
+                    <li>Listar produtos e seu faturamento.</li>
+                    <li>Calcular o % de cada produto no faturamento total.</li>
+                    <li>Ordenar do maior para o menor.</li>
+                    <li>Calcular o percentual acumulado.</li>
+                </ol>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Faturamento (R$)</th>
+                            <th>% do Total</th>
+                            <th>% Acumulado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight">
+                            <td>Produto A (Smartphone)</td>
+                            <td>R$ 500.000</td>
+                            <td>50%</td>
+                            <td>50%</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>Produto B (Notebook)</td>
+                            <td>R$ 300.000</td>
+                            <td>30%</td>
+                            <td><strong>80%</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Produto C (Fone de Ouvido)</td>
+                            <td>R$ 100.000</td>
+                            <td>10%</td>
+                            <td>90%</td>
+                        </tr>
+                        <tr>
+                            <td>Produto D (Mouse)</td>
+                            <td>R$ 50.000</td>
+                            <td>5%</td>
+                            <td>95%</td>
+                        </tr>
+                        <tr>
+                            <td>Produto E (Capa)</td>
+                            <td>R$ 50.000</td>
+                            <td>5%</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mt-4 text-center text-lg font-semibold">Note: Apenas 2 de 5 produtos (40% dos itens) representam 80% do faturamento. O Pareto funciona!</p>
+            </div>
+            <!-- <div class="note">Responsável: Artur</div> -->
+            <div class="slide-number">6 / 10</div>
+        </div>
+
+        <!-- Slide 7: O Resultado: A Classificação (Artur) -->
+        <div class="slide bg-gray-50">
+            <h2 class="text-left w-full max-w-5xl">O Resultado: A Classificação ABC</h2>
+            <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <img src="https://conteudo.stone.com.br/wp-content/uploads/2025/04/curva-abc.jpg">
+                </div>
+                <div>
+                    <div class="mb-4 p-4 bg-red-100 border-l-4 border-red-500 rounded">
+                        <strong class="text-red-700 text-xl">Classe A (Os Poucos Vitais)</strong>
+                        <p class="text-lg text-red-600">~20% dos itens, ~80% do valor.</p>
+                        <p class="text-lg text-gray-700"><strong>Ação:</strong> Controle rigoroso, negociação prioritária, nunca pode faltar.</p>
+                    </div>
+                    <div class="mb-4 p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded">
+                        <strong class="text-yellow-700 text-xl">Classe B (Os Intermediários)</strong>
+                        <p class="text-lg text-yellow-600">~30% dos itens, ~15% do valor.</p>
+                        <p class="text-lg text-gray-700"><strong>Ação:</strong> Controle moderado.</p>
+                    </div>
+                    <div class="p-4 bg-gray-200 border-l-4 border-gray-500 rounded">
+                        <strong class="text-gray-700 text-xl">Classe C (Os Muitos Triviais)</strong>
+                        <p class="text-lg text-gray-600">~50% dos itens, ~5% do valor.</p>
+                        <p class="text-lg text-gray-700"><strong>Ação:</strong> Controle simples, menos contagens, mais estoque de segurança.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="note">Responsável: Artur</div> -->
+            <div class="slide-number">7 / 10</div>
+        </div>
+
+        <!-- Slide 8: Conexão: Gestão de Projetos (Lucas) -->
+        <div class="slide bg-blue-50">
+            <h2 class="text-left w-full max-w-4xl">Pareto na Gestão de Projetos</h2>
+            <div class="w-full max-w-4xl">
+                <p>A lógica 80/20 é fundamental para o Gerente de Projetos, que não gerencia estoque, mas gerencia...</p>
+                <p class="text-2xl font-bold text-center text-blue-800 my-6">...Problemas, Riscos, Tarefas e Pessoas.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="font-bold text-xl text-blue-900 mb-2">Gestão da Qualidade</h3>
+                        <p class="text-lg"><strong>80%</strong> dos defeitos (não conformidades) vêm de <strong>20%</strong> das causas (ex: falha no processo X).</p>
+                        <p class="text-lg mt-2 font-semibold text-green-700"><strong>Ação:</strong> Usar o Pareto para focar na causa-raiz principal.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="font-bold text-xl text-blue-900 mb-2">Gestão de Riscos</h3>
+                        <p class="text-lg"><strong>80%</strong> do impacto negativo no projeto virá de <strong>20%</strong> dos riscos identificados.</p>
+                        <p class="text-lg mt-2 font-semibold text-green-700"><strong>Ação:</strong> Priorizar o monitoramento dos riscos de "Classe A".</p>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="note">Responsável: Lucas</div> -->
+            <div class="slide-number">8 / 10</div>
+        </div>
+
+        <!-- Slide 9: Mais Aplicações (Lucas) -->
+        <div class="slide bg-white">
+            <h2 class="text-left w-full max-w-4xl">Mais Aplicações Práticas</h2>
+            <div class="w-full max-w-4xl space-y-6">
+                <div class="flex items-start gap-4 p-4 border rounded-lg bg-white shadow-sm">
+                    <!-- Ícone de Stakeholders -->
+                    <svg class="w-12 h-12 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-4.682 2.72a.75.75 0 0 1-.058-.867 3 3 0 0 1 4.74-2.72m-4.74 2.72v.007a.75.75 0 0 1-.867-.058 3 3 0 0 1-2.72-4.74l.007-.007a.75.75 0 0 1 .868-.058 3 3 0 0 1 2.72 4.74m-2.72-4.74A3 3 0 0 1 9 12m0 0a3 3 0 0 1 3-3m-3 3a3 3 0 0 0-3 3m3-3a3 3 0 0 1-3-3m0 0a3 3 0 0 0-3-3m3 3a3 3 0 0 0 3 3m-3-3a3 3 0 0 1 3-3m3 3a3 3 0 0 1-3 3m0 0a3 3 0 0 1 3 3m0 0a3 3 0 0 0 3 3m-3-3a3 3 0 0 0-3-3m0 0a3 3 0 0 1-3-3m3 3a3 3 0 0 0 3-3m-3 3a3 3 0 0 1 3-3" /></svg>
+                    <div>
+                        <h3 class="font-bold text-xl text-blue-900">Gestão de Stakeholders</h3>
+                        <p class="text-lg"><strong>80%</strong> da influência (ou dos problemas) virá de <strong>20%</strong> dos stakeholders. Identifique-os e gerencie suas expectativas de perto.</p>
+                        <!-- BOTÃO GEMINI REMOVIDO -->
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 border rounded-lg bg-white shadow-sm">
+                    <!-- Ícone de Cronograma -->
+                    <svg class="w-12 h-12 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                    <div>
+                        <h3 class="font-bold text-xl text-blue-900">Gestão do Cronograma</h3>
+                        <p class="text-lg"><strong>80%</strong> dos atrasos são causados por <strong>20%</strong> das tarefas (geralmente as do caminho crítico).</p>
+                        <!-- BOTÃO GEMINI REMOVIDO -->
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 border rounded-lg bg-white shadow-sm">
+                    <!-- Ícone de Requisitos -->
+                    <svg class="w-12 h-12 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                    <div>
+                        <h3 class="font-bold text-xl text-blue-900">Gestão de Requisitos (Escopo)</h3>
+                        <p class="text-lg"><strong>80%</strong> do valor percebido pelo cliente virá de <strong>20%</strong> das funcionalidades (o núcleo do MVP).</p>
+                        <!-- BOTÃO GEMINI REMOVIDO -->
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="note">Responsável: Lucas</div> -->
+            <div class="slide-number">9 / 10</div>
+        </div>
+
+        <!-- Slide 10: Conclusão (Lucas) -->
+        <div class="slide bg-gray-50">
+            <h2 class="text-left w-full max-w-4xl">Conclusão: Por que usar o Pareto?</h2>
+            <div class="w-full max-w-4xl">
+                <p>O Diagrama de Pareto é mais que um gráfico, é uma <strong class="text-blue-700">mentalidade de priorização</strong>.</p>
+                <ul>
+                    <li><strong>Foco:</strong> Direciona o esforço para onde ele gera mais resultado.</li>
+                    <li><strong>Priorização:</strong> Ajuda a tomar decisões baseadas em dados (o que fazer agora?).</li>
+                    <li><strong>Eficiência:</strong> Evita o desperdício de tempo e recursos com os "muitos triviais".</li>
+                    <li><strong>Comunicação:</strong> É uma ferramenta visual e fácil de explicar para a equipe e diretoria.</li>
+                </ul>
+                <div class="mt-8 p-6 bg-white rounded-lg shadow border-l-4 border-blue-500">
+                    <p class="text-2xl font-bold text-center text-blue-900">"O Pareto não resolve o problema, mas ele aponta uma 'luz' muito forte para o <em>problema certo</em> a ser resolvido."</p>
+                </div>
+            </div>
+            <!-- <div class="note">Responsável: Lucas</div> -->
+            <div class="slide-number">10 / 10</div>
+        </div>
+
+        <!-- Slide 11: Fim (Lucas) -->
+        <!-- O <div class="slide ...">...</div> referente ao slide 11 foi removido daqui. -->
+
+    </div>
+
+    <!-- Controles de Navegação -->
+    <div class="fixed bottom-6 right-6 flex gap-3">
+        <button id="prev" class="bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
+            <!-- Ícone Seta Esquerda -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+        </button>
+        <button id="next" class="bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
+            <!-- Ícone Seta Direita -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Lógica da Apresentação
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const nextButton = document.getElementById('next');
+        const prevButton = document.getElementById('prev');
+        const totalSlides = slides.length;
+
+        // --- SCRIPT DA API GEMINI REMOVIDO ---
+        // Variáveis (loader, modal, etc.) e funções (showLoader, hideLoader, showModal, hideModal, retryFetch, callGeminiAPI, getGeminiExample, getGeminiSummary) foram removidas.
+
+        // --- FIM DO SCRIPT REMOVIDO ---
+
+        function showSlide(index) {
+            // Esconde todos os slides
+            slides.forEach((slide) => {
+                slide.classList.remove('active');
+            });
+
+            // Mostra o slide correto
+            slides[index].classList.add('active');
+
+            // Atualiza o estado dos botões
+            prevButton.disabled = index === 0;
+            nextButton.disabled = index === totalSlides - 1;
+
+            // Foca no botão "próximo" para navegação por teclado (Enter/Espaço)
+            // exceto se for o último slide
+            if (index < totalSlides - 1) {
+                nextButton.focus();
+            } else {
+                prevButton.focus();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Event Listeners para os botões
+        nextButton.addEventListener('click', nextSlide);
+        prevButton.addEventListener('click', prevSlide);
+
+        // Event Listeners para o teclado (Setas)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Exibe o primeiro slide ao carregar
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
+
+
+
+
